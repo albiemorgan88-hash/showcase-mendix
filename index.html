@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mendix × Blue Canvas AI — SEO Showcase</title>
+<meta name="description" content="See how Blue Canvas AI can help Mendix improve their digital presence and SEO performance.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#2B4DAF;--red:#FF4520;--white:#ffffff;--light-bg:#f8f9fa;--text:#1a1a2e;--text-light:#666}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--light-bg);overflow:hidden;height:100vh;color:var(--text)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;opacity:0;transform:translateX(100%);transition:all .5s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.slide.prev{opacity:0;transform:translateX(-100%)}
+.progress{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.15);transition:all .3s;cursor:pointer}
+.dot.active{background:var(--blue);width:24px;border-radius:4px}
+.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:16px}
+.badge-blue{background:rgba(43,77,175,.1);color:var(--blue)}
+.badge-red{background:rgba(255,69,32,.1);color:var(--red)}
+h1{font-size:28px;font-weight:700;line-height:1.2;margin-bottom:12px;text-align:center}
+h2{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:12px;text-align:center}
+p{font-size:15px;line-height:1.6;color:var(--text-light);text-align:center;max-width:340px}
+.card{background:var(--white);border-radius:16px;padding:20px;width:100%;max-width:340px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+
+/* Slide 1 — Hook */
+.s1-logo{font-size:14px;color:var(--text-light);margin-bottom:32px;display:flex;align-items:center;gap:8px}
+.s1-logo span{font-weight:700;color:var(--blue)}
+.s1-mendix{font-size:20px;font-weight:700;color:var(--blue);background:rgba(43,77,175,.08);padding:8px 20px;border-radius:10px;margin-bottom:24px}
+.s1-highlight{color:var(--red)}
+
+/* Slide 2 — Scan */
+.scan-window{background:var(--white);border-radius:16px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.scan-bar{height:36px;background:#f0f0f0;display:flex;align-items:center;padding:0 12px;gap:6px}
+.scan-dot-r{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.scan-dot-y{width:10px;height:10px;border-radius:50%;background:#ffbd2e}
+.scan-dot-g{width:10px;height:10px;border-radius:50%;background:#28ca41}
+.scan-url{flex:1;background:var(--white);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--text-light);margin-left:8px;white-space:nowrap;overflow:hidden}
+.scan-body{padding:16px;min-height:180px}
+.scan-line{height:10px;background:linear-gradient(90deg,#e8e8e8 25%,#f5f5f5 50%,#e8e8e8 75%);background-size:200%;border-radius:4px;margin-bottom:8px;animation:shimmer 1.5s infinite}
+.scan-line:nth-child(2){width:80%}.scan-line:nth-child(3){width:60%}.scan-line:nth-child(4){width:90%}.scan-line:nth-child(5){width:45%}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.scan-progress{height:4px;background:#eee;border-radius:2px;margin:16px 0 8px;overflow:hidden}
+.scan-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:2px;width:0;transition:width 2s ease}
+.scan-status{font-size:12px;color:var(--text-light);text-align:center}
+.scan-checks{list-style:none;padding:0;margin-top:12px}
+.scan-checks li{font-size:13px;padding:4px 0;opacity:0;transform:translateY(5px);display:flex;align-items:center;gap:8px}
+.scan-checks li.show{opacity:1;transform:translateY(0);transition:all .3s}
+.check-ok{color:#28ca41}
+.check-warn{color:var(--red)}
+
+/* Slide 3 — Issues */
+.score-container{position:relative;margin:16px 0}
+.score-num{font-size:32px;font-weight:700}
+.issues-list{list-style:none;padding:0;width:100%;max-width:340px}
+.issues-list li{background:var(--white);border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:13px;display:flex;align-items:flex-start;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.issue-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* Slide 4 — Fixes */
+.before-after{width:100%;max-width:340px}
+.ba-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.ba-label.before{color:var(--red)}
+.ba-label.after{color:#28ca41}
+.search-result{background:var(--white);border-radius:12px;padding:14px 16px;text-align:left;box-shadow:0 1px 6px rgba(0,0,0,.05);margin-bottom:16px}
+.result-url{font-size:12px;color:#202124;display:flex;align-items:center;gap:4px}
+.result-url img{width:16px;height:16px;border-radius:50%}
+.result-title{font-size:16px;color:#1a0dab;margin:4px 0;font-weight:500;line-height:1.3}
+.result-desc{font-size:13px;color:#4d5156;line-height:1.4}
+.score-bump{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.score-old{font-size:28px;font-weight:700;color:var(--text-light);text-decoration:line-through}
+.score-arrow{font-size:20px;color:var(--red)}
+.score-new{font-size:32px;font-weight:700;color:#28ca41}
+
+/* Slide 5 — Google Ads */
+.ad-result{border:1px solid #dadce0;border-radius:12px;padding:14px 16px;text-align:left;background:var(--white);margin-bottom:12px;max-width:340px;width:100%}
+.ad-badge{display:inline-block;font-size:10px;font-weight:700;color:var(--text);background:#f1f3f4;padding:2px 6px;border-radius:3px;margin-bottom:6px}
+.ad-title{font-size:16px;color:#1a0dab;font-weight:500;margin-bottom:4px}
+.ad-desc{font-size:13px;color:#4d5156;line-height:1.4}
+.ad-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin-top:12px}
+.ad-stat{background:var(--white);border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.ad-stat-val{font-size:20px;font-weight:700;color:var(--blue)}
+.ad-stat-label{font-size:11px;color:var(--text-light);margin-top:2px}
+
+/* Slide 6 — AI Chat */
+.chat-window{background:var(--white);border-radius:16px;width:100%;max-width:340px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.chat-header{background:var(--blue);color:var(--white);padding:12px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.chat-header-dot{width:8px;height:8px;border-radius:50%;background:#28ca41}
+.chat-body{padding:16px;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;max-width:85%;opacity:0;transform:translateY(10px);animation:chatIn .4s ease forwards}
+@keyframes chatIn{to{opacity:1;transform:translateY(0)}}
+.chat-visitor{background:#f0f0f0;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-bot{background:var(--blue);color:var(--white);align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;padding:10px 14px;align-self:flex-end}
+.typing span{display:inline-block;width:6px;height:6px;background:#999;border-radius:50%;animation:bounce .6s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-4px)}}
+
+/* Slide 7 — ROI */
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px}
+.roi-card{background:var(--white);border-radius:12px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.roi-val{font-size:24px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.roi-val.accent{color:var(--red)}
+.roi-label{font-size:12px;color:var(--text-light);line-height:1.3}
+.roi-full{grid-column:1/-1;background:linear-gradient(135deg,var(--blue),#1a3580);color:var(--white);border-radius:12px;padding:20px;text-align:center}
+.roi-full .roi-val{color:var(--white);font-size:32px}
+.roi-full .roi-label{color:rgba(255,255,255,.8)}
+
+/* Slide 8 — CTA */
+.cta-buttons{display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;margin-top:16px}
+.cta-buttons a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s}
+.cta-buttons a:active{transform:scale(.97)}
+.cta-call{background:var(--blue);color:var(--white)}
+.cta-whatsapp{background:#25D366;color:var(--white)}
+.cta-email{background:var(--red);color:var(--white)}
+.cta-name{font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px}
+.cta-role{font-size:13px;color:var(--text-light)}
+.cta-avatar{width:64px;height:64px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:24px;font-weight:700;margin-bottom:12px}
+.nav-hint{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(0,0,0,.3);animation:fadeHint 3s ease forwards}
+@keyframes fadeHint{0%,70%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Hook -->
+<div class="slide active" id="s1">
+  <div class="s1-logo">Prepared by <span>Blue Canvas AI</span></div>
+  <div class="s1-mendix">🔷 Mendix</div>
+  <h1>What if AI could <span class="s1-highlight">supercharge</span> your digital presence?</h1>
+  <p style="margin-top:12px">We scanned mendix.com and found real opportunities to boost your SEO, search visibility, and lead generation.</p>
+  <div style="margin-top:24px;display:flex;gap:12px">
+    <span class="badge badge-blue">SEO Audit</span>
+    <span class="badge badge-red">AI-Powered</span>
+  </div>
+</div>
+
+<!-- Slide 2: Scan -->
+<div class="slide" id="s2">
+  <span class="badge badge-blue">Live Scan</span>
+  <h2>Scanning mendix.com</h2>
+  <div class="scan-window" style="margin-top:16px">
+    <div class="scan-bar">
+      <div class="scan-dot-r"></div><div class="scan-dot-y"></div><div class="scan-dot-g"></div>
+      <div class="scan-url">https://www.mendix.com</div>
+    </div>
+    <div class="scan-body">
+      <div class="scan-line"></div><div class="scan-line"></div><div class="scan-line"></div><div class="scan-line"></div><div class="scan-line"></div>
+      <div class="scan-progress"><div class="scan-fill" id="scanFill"></div></div>
+      <div class="scan-status" id="scanStatus">Initialising scan…</div>
+      <ul class="scan-checks" id="scanChecks">
+        <li><span class="check-ok">✓</span> SSL certificate valid</li>
+        <li><span class="check-ok">✓</span> Meta description found</li>
+        <li><span class="check-ok">✓</span> Open Graph tags present</li>
+        <li><span class="check-warn">⚠</span> H1 tag hidden (screen-reader only)</li>
+        <li><span class="check-warn">⚠</span> Sitemap not accessible</li>
+        <li><span class="check-warn">⚠</span> Duplicate schema entries</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 3: Issues -->
+<div class="slide" id="s3">
+  <span class="badge badge-red">Issues Found</span>
+  <h2>Your SEO Score</h2>
+  <div class="score-container">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#eee" stroke-width="8"/>
+      <circle class="score-ring" id="scoreRing" cx="60" cy="60" r="50" fill="none" stroke="#f0ad4e" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+      <text x="60" y="55" text-anchor="middle" font-size="28" font-weight="700" fill="var(--text)"><tspan id="scoreNum">0</tspan></text>
+      <text x="60" y="75" text-anchor="middle" font-size="12" fill="var(--text-light)">/ 100</text>
+    </svg>
+  </div>
+  <ul class="issues-list">
+    <li><span class="issue-icon">🔍</span><div><strong>Hidden H1 tag</strong><br>Primary heading uses screen-reader-only class — search engines may devalue it</div></li>
+    <li><span class="issue-icon">🗺️</span><div><strong>Sitemap inaccessible</strong><br>XML sitemap returned empty — impairs crawl efficiency for 500+ pages</div></li>
+    <li><span class="issue-icon">📋</span><div><strong>Duplicate schema markup</strong><br>Two WebSite and WebPage objects compete — confuses Google's parser</div></li>
+    <li><span class="issue-icon">🌍</span><div><strong>Missing hreflang tags</strong><br>No language targeting despite serving users in 10+ countries</div></li>
+    <li><span class="issue-icon">⚡</span><div><strong>Heavy page weight</strong><br>WordPress + Cloudflare stack loads excess JS — mobile speed impacted</div></li>
+  </ul>
+</div>
+
+<!-- Slide 4: Fixes -->
+<div class="slide" id="s4">
+  <span class="badge badge-blue">Before & After</span>
+  <h2>How Google Sees You</h2>
+  <div class="before-after">
+    <div class="ba-label before">❌ Before</div>
+    <div class="search-result" style="opacity:.7">
+      <div class="result-url">mendix.com</div>
+      <div class="result-title">Low-Code Application Development Platform | Mendix</div>
+      <div class="result-desc">Mendix is the fastest and easiest low-code platform used by businesses to develop mobile and web apps at scale. Try the platform for free.</div>
+    </div>
+    <div class="ba-label after">✅ After — Blue Canvas Optimised</div>
+    <div class="search-result" style="border:2px solid rgba(40,202,65,.2)">
+      <div class="result-url">mendix.com — ⭐ 4.6 · Gartner Leader 9 Years</div>
+      <div class="result-title">Mendix: #1 AI-Powered Low-Code Platform | Build Enterprise Apps 10x Faster</div>
+      <div class="result-desc">Trusted by Siemens, HTM & 4,000+ enterprises. Build mission-critical apps with AI copilot, one-click cloud deploy & enterprise governance. Free trial →</div>
+    </div>
+  </div>
+  <div class="score-bump">
+    <span class="score-old">62</span>
+    <span class="score-arrow">→</span>
+    <span class="score-new">91</span>
+  </div>
+</div>
+
+<!-- Slide 5: Google Ads -->
+<div class="slide" id="s5">
+  <span class="badge badge-red">Search Visibility</span>
+  <h2>Dominate "Low-Code Platform"</h2>
+  <div class="ad-result">
+    <div class="ad-badge">Sponsored</div>
+    <div class="ad-title">Mendix — AI-Powered Low-Code Platform</div>
+    <div class="ad-desc">Build enterprise apps 10x faster. Gartner Leader 9 years running. Free trial available. AI copilot included.</div>
+  </div>
+  <div class="ad-stats">
+    <div class="ad-stat"><div class="ad-stat-val">$18</div><div class="ad-stat-label">Avg CPC for<br>"low-code platform"</div></div>
+    <div class="ad-stat"><div class="ad-stat-val">14K</div><div class="ad-stat-label">Monthly searches<br>this keyword</div></div>
+    <div class="ad-stat"><div class="ad-stat-val">3</div><div class="ad-stat-label">Competitors<br>bidding above you</div></div>
+    <div class="ad-stat"><div class="ad-stat-val">42%</div><div class="ad-stat-label">Click share<br>opportunity gap</div></div>
+  </div>
+</div>
+
+<!-- Slide 6: AI Chat -->
+<div class="slide" id="s6">
+  <span class="badge badge-blue">AI Assistant</span>
+  <h2>24/7 Enterprise Support</h2>
+  <div class="chat-window">
+    <div class="chat-header"><div class="chat-header-dot"></div> Mendix AI Assistant</div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg chat-visitor" style="animation-delay:0s">Hi, can Mendix integrate with our existing SAP system?</div>
+      <div class="chat-msg chat-bot" style="animation-delay:.8s">Absolutely! Mendix offers pre-built SAP connectors and OData integration. I can schedule a demo with our solutions team — would tomorrow at 10am work?</div>
+      <div class="chat-msg chat-visitor" style="animation-delay:1.8s">That's perfect. Can you also send pricing for enterprise?</div>
+      <div class="chat-msg chat-bot" style="animation-delay:2.6s">Of course! I'll email your enterprise pricing guide now and confirm the demo. Our team typically responds within 2 hours. 🚀</div>
+    </div>
+  </div>
+  <p style="margin-top:12px;font-size:13px">Captures leads & answers complex queries while your team sleeps</p>
+</div>
+
+<!-- Slide 7: ROI -->
+<div class="slide" id="s7">
+  <span class="badge badge-red">ROI Projection</span>
+  <h2>The Business Case</h2>
+  <div class="roi-grid">
+    <div class="roi-card"><div class="roi-val accent">~310</div><div class="roi-label">Enterprise leads missed monthly from poor organic CTR</div></div>
+    <div class="roi-card"><div class="roi-val">$4,200</div><div class="roi-label">Monthly investment for AI + SEO optimisation</div></div>
+    <div class="roi-card"><div class="roi-val">6 wks</div><div class="roi-label">Average time to see measurable ranking improvements</div></div>
+    <div class="roi-card"><div class="roi-val accent">23×</div><div class="roi-label">Projected ROI over 12 months</div></div>
+    <div class="roi-full"><div class="roi-val">$1.16M</div><div class="roi-label">Estimated annual value of recovered organic traffic</div></div>
+  </div>
+</div>
+
+<!-- Slide 8: CTA -->
+<div class="slide" id="s8">
+  <div class="cta-avatar">PJ</div>
+  <div class="cta-name">PJ Patterson</div>
+  <div class="cta-role">Blue Canvas AI</div>
+  <p style="margin-top:12px">Let's discuss how we can help Mendix dominate organic search and capture more enterprise leads.</p>
+  <div class="cta-buttons">
+    <a href="tel:+447828699027" class="cta-call">📞 Call Now</a>
+    <a href="https://wa.me/447828699027?text=Hi%20PJ%2C%20I%20saw%20the%20Mendix%20SEO%20showcase%20and%20I%27d%20like%20to%20chat" class="cta-whatsapp">💬 WhatsApp</a>
+    <a href="mailto:contact@bluecanvas.ai?subject=Mendix%20SEO%20—%20Let%27s%20Talk" class="cta-email">✉️ Email</a>
+  </div>
+  <p style="margin-top:16px;font-size:12px;color:var(--text-light)">bluecanvas.ai</p>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="nav-hint">Tap right to continue →</div>
+
+<script>
+const TOTAL=8;let cur=0;
+const dots=document.getElementById('progress');
+for(let i=0;i<TOTAL;i++){const d=document.createElement('span');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dots.appendChild(d)}
+
+function goTo(n){
+  if(n<0||n>=TOTAL||n===cur)return;
+  const slides=document.querySelectorAll('.slide');
+  const dotEls=document.querySelectorAll('.dot');
+  slides[cur].className='slide'+(n>cur?' prev':' ');
+  slides[n].className='slide active';
+  dotEls[cur].classList.remove('active');
+  dotEls[n].classList.add('active');
+  cur=n;
+  if(n===1)runScan();
+  if(n===2)animateScore();
+}
+function nextSlide(){goTo(cur+1)}
+function prevSlide(){goTo(cur-1)}
+
+// Navigation
+document.addEventListener('click',e=>{
+  if(e.target.closest('a,.cta-buttons,.dot'))return;
+  if(e.clientX>window.innerWidth*.6)nextSlide();
+  else if(e.clientX<window.innerWidth*.35)prevSlide();
+});
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?nextSlide():prevSlide()}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')nextSlide();if(e.key==='ArrowLeft')prevSlide()});
+
+// Scan animation
+let scanRan=false;
+function runScan(){
+  if(scanRan)return;scanRan=true;
+  const fill=document.getElementById('scanFill');
+  const status=document.getElementById('scanStatus');
+  const checks=document.querySelectorAll('#scanChecks li');
+  fill.style.width='100%';
+  const msgs=['Checking SSL & security…','Analysing meta tags…','Scanning schema markup…','Evaluating page speed…','Audit complete.'];
+  msgs.forEach((m,i)=>setTimeout(()=>status.textContent=m,i*500));
+  checks.forEach((c,i)=>setTimeout(()=>c.classList.add('show'),800+i*400));
+}
+
+// Score animation
+let scoreRan=false;
+function animateScore(){
+  if(scoreRan)return;scoreRan=true;
+  const target=62;
+  const ring=document.getElementById('scoreRing');
+  const num=document.getElementById('scoreNum');
+  let c=0;
+  const iv=setInterval(()=>{c++;num.textContent=c;ring.setAttribute('stroke-dashoffset',314-(314*c/100));if(c>=target)clearInterval(iv)},25);
+}
+</script>
+</body>
+</html>
